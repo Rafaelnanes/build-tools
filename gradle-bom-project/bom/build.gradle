@@ -16,6 +16,6 @@ dependencies {
     // Any project that imports this BOM will use these exact versions if they choose to declare the dependency.
     constraints {
         // The BOM sets the version for my-lib to 1.0.0
-        api 'com.example:my-lib:1.0.0'
+        api "com.example:my-lib:${getMyCustomVersion()}"
     }
 }

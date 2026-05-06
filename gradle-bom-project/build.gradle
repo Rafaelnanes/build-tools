@@ -1,0 +1,6 @@
+subprojects {
+    // This custom method is now injected into bom, my-lib, and simple
+    ext.getMyCustomVersion = { -> 
+        return "1.0.1" 
+    }
+}

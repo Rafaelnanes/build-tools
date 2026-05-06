@@ -1,5 +1,5 @@
 plugins {
-    id 'application'
+    id 'application' //is specifically designed for building and running an executable Java application.
 }
 
 group = 'com.example'
