@@ -24,3 +24,7 @@ publishing {
         }
     }
 }
+
+dependencies {
+    api 'org.apache.commons:commons-lang3:3.12.0' //by using api instead of implementation, we are exposing this dependency to other projects
+}
