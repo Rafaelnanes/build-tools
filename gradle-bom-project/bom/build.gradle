@@ -1,0 +1,21 @@
+plugins {
+    // The java-platform plugin allows this project to act as a BOM (Bill of Materials).
+    // It doesn't compile code; instead, it defines a set of version constraints that other projects can inherit.
+    id 'java-platform'
+}
+
+group = 'com.example'
+version = '1.0.0'
+
+javaPlatform {
+    allowDependencies()
+}
+
+dependencies {
+    // The constraints block defines the versions for dependencies without actually adding them to the project's classpath.
+    // Any project that imports this BOM will use these exact versions if they choose to declare the dependency.
+    constraints {
+        // The BOM sets the version for my-lib to 1.0.0
+        api 'com.example:my-lib:1.0.0'
+    }
+}

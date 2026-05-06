@@ -1,0 +1,28 @@
+plugins {
+    id 'application'
+}
+
+group = 'com.example'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+repositories {
+    mavenLocal() 
+    mavenCentral()
+}
+
+dependencies {
+    // Import the BOM
+    implementation platform(project(':bom'))
+
+    // Depend on my-lib WITHOUT specifying a version (version 1.0.0 is inherited from the BOM)
+    implementation 'com.example:my-lib'
+}
+
+application {
+    mainClass = 'com.example.SimpleApp'
+}

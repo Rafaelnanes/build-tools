@@ -1,0 +1,26 @@
+plugins {
+    // Used for building reusable libraries. It introduces 'api' and 'implementation' dependencies to separate public and internal APIs.
+    id 'java-library'
+    id 'maven-publish' // Required to publish the jar to mavenLocal()
+}
+
+group = 'com.example'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+repositories {
+    mavenCentral()
+}
+
+// Configures how to publish the jar so other projects can find it in mavenLocal()
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+        }
+    }
+}

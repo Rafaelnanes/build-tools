@@ -1,0 +1,32 @@
+version: '3'
+
+tasks:
+  # --- GRADLE TASKS ---
+  gradle-publish:
+    desc: "Publish the Gradle 'my-lib' to the local Maven repository (.m2)"
+    dir: gradle-bom-project
+    cmds:
+      - gradle :my-lib:publishToMavenLocal
+
+  gradle-run:
+    desc: "Run the SimpleApp in the Gradle project"
+    dir: gradle-bom-project
+    deps: 
+      - gradle-publish
+    cmds:
+      - gradle :simple:run
+
+  # --- MAVEN TASKS ---
+  maven-build:
+    desc: "Build and install the Maven multi-module project (bom, my-lib, simple)"
+    dir: maven-bom-project
+    cmds:
+      - mvn clean install
+
+  maven-run:
+    desc: "Run the SimpleApp in the Maven project"
+    dir: maven-bom-project
+    deps:
+      - maven-build
+    cmds:
+      - mvn -pl simple exec:java -Dexec.mainClass="com.example.SimpleApp"

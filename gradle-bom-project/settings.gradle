@@ -1,0 +1,6 @@
+rootProject.name = 'gradle-bom-project'
+
+include 'bom'
+include 'my-lib'
+include 'simple'
+
